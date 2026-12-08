@@ -14,3 +14,5 @@ ITERATION_LOG.md
 CLAUDE.md
 AGENTS.md
 .claude/
+web/dist/
+web/.astro/

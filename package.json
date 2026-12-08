@@ -1,0 +1,44 @@
+{
+  "name": "mft-cs-practice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Randomized, timed practice tests for the ETS Major Field Test in Computer Science. Astro pages, Express API, SQLite bank, Turso history.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "start": "node --env-file-if-exists=.env server/local.js",
+    "build": "npm run bank:build && npm run web:build",
+    "web:dev": "astro dev --root web",
+    "web:build": "astro build --root web",
+    "bank:validate": "node scripts/bank-validate.js",
+    "bank:build": "node scripts/bank-build.js",
+    "test": "node --test \"tests/unit/**/*.test.js\" \"tests/integration/**/*.test.js\" \"tests/stats/**/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+    "test:integration": "node --test \"tests/integration/**/*.test.js\"",
+    "test:stats": "node --test \"tests/stats/**/*.test.js\"",
+    "test:browser": "playwright test",
+    "lint": "eslint .",
+    "check": "tsc -p jsconfig.json",
+    "verify": "npm run bank:validate && npm test && npm run lint && npm run check && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "astro": "^7.4.14",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "^7.0.2"
+  }
+}
