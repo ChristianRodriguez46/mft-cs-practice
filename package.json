@@ -23,7 +23,8 @@
     "test:browser": "playwright test",
     "lint": "eslint .",
     "check": "tsc -p jsconfig.json",
-    "verify": "npm run bank:validate && npm test && npm run lint && npm run check && npm run build && npm run test:browser"
+    "verify": "npm run bank:validate && npm run bank:verify && npm test && npm run lint && npm run check && npm run build && npm run test:browser",
+    "bank:verify": "node scripts/verify-bank/run.js"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

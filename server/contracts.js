@@ -95,6 +95,8 @@ export const OPTION_LETTERS = Object.freeze(['A', 'B', 'C', 'D', 'E']);
  */
 
 /**
+ * A member's position inside its group is its order in the bank file
+ * (first_id first); the bank builder stores it as questions.group_pos.
  * @typedef {object} BankGroup
  * @property {string} id
  * @property {string} intro         Set on the first member; "" on later members.
