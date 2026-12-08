@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.studio/
+.data/
+data/bank.sqlite
+test-results/
+playwright-report/
+kickoff/
+.vercel/
+*.log
+ITERATION_LOG.md
+CLAUDE.md
+AGENTS.md
+.claude/
