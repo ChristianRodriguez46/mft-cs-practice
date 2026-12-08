@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/results.css';
+---
+
+<Base title="Results">
+  <div class="page">
+    <h1>Results</h1>
+
+    <p class="loading" id="results-loading">Loading your results.</p>
+
+    <div class="notice notice--error" id="results-error" hidden>
+      <p class="notice__title">The results could not load</p>
+      <p id="results-error-text">Check your connection and try again.</p>
+      <p class="actions"><button type="button" class="btn" id="results-retry">Try again</button></p>
+    </div>
+
+    <section id="results-empty" hidden>
+      <p>There are no results to show here. Finished tests are listed on the history page.</p>
+      <p class="actions"><a class="btn btn--primary" href="/">Go to practice</a> <a class="btn" href="/history">History</a></p>
+    </section>
+
+    <div id="results-view" class="stack" hidden>
+      <p class="notice" id="demo-note" hidden>This was a demo test. Nothing was saved.</p>
+      <section aria-labelledby="score-title">
+        <h2 class="visually-hidden" id="score-title">Score</h2>
+        <p class="score-total"><b class="num" id="score-correct">0</b> of <span class="num" id="score-total">0</span> correct</p>
+        <p class="score-percent num" id="score-percent">0%</p>
+        <dl class="facts">
+          <div><dt>Time used</dt><dd class="num" id="fact-time">0:00</dd></div>
+          <div><dt>Flagged</dt><dd class="num" id="fact-flagged">0</dd></div>
+          <div><dt>Marked as guess</dt><dd class="num" id="fact-guessed">0</dd></div>
+          <div><dt>Hints used</dt><dd class="num" id="fact-hinted">0</dd></div>
+        </dl>
+      </section>
+
+      <p class="actions">
+        <button type="button" class="btn" id="breakdown-toggle" aria-expanded="false" aria-controls="breakdown">Show breakdown</button>
+        <a class="btn btn--primary" id="review-link" href="/review">Review answers</a>
+        <a class="btn btn--ghost" href="/">Back to practice</a>
+      </p>
+
+      <section id="breakdown" class="stack" aria-label="Score breakdown" hidden>
+        <div>
+          <h2 id="areas-title">Content areas</h2>
+          <ul class="bars" id="area-bars" aria-labelledby="areas-title"></ul>
+        </div>
+        <div>
+          <h2 id="indicators-title">Assessment indicators</h2>
+          <p class="muted">Other Topics counts toward the total only.</p>
+          <ul class="bars" id="indicator-bars" aria-labelledby="indicators-title"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/results-page.js';
+</script>

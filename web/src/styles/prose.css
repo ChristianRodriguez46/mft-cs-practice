@@ -1,0 +1,11 @@
+/* Reference pages rendered from Markdown. */
+.prose { max-width: var(--measure); line-height: var(--leading-body); }
+.prose h1 { margin-bottom: var(--space-3); }
+.prose h2 { margin-top: var(--space-6); }
+.prose h3 { margin-top: var(--space-5); }
+.prose ul, .prose ol { padding-left: var(--space-5); margin: 0 0 var(--space-4); }
+.prose li { margin-bottom: var(--space-1); }
+.prose table { border-collapse: collapse; width: 100%; margin: 0 0 var(--space-5); font-size: var(--text-md); }
+.prose th, .prose td { border: var(--border-width) solid var(--color-border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.prose th { background: var(--color-surface-2); font-weight: 600; }
+.prose td:first-child { min-width: 9ch; }

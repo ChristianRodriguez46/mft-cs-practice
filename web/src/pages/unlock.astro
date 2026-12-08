@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Owner mode" current="unlock">
+  <div class="page page--narrow">
+    <h1>Owner mode</h1>
+    <p class="page-lede">Owner mode saves your tests and history across devices. It stays on for 30 days on this device.</p>
+
+    <p class="loading" id="unlock-loading">Checking this device.</p>
+
+    <div class="notice notice--error" id="unlock-load-error" hidden>
+      <p id="unlock-load-error-text">The server could not be reached.</p>
+      <p class="actions"><button type="button" class="btn" id="unlock-retry">Try again</button></p>
+    </div>
+
+    <section class="card" id="owner-on" aria-labelledby="owner-on-title" hidden>
+      <h2 id="owner-on-title">Owner mode is on</h2>
+      <p>This device can start any test and see your history.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href="/">Go to practice</a>
+        <button type="button" class="btn" id="lock-btn">Lock this device</button>
+      </p>
+      <p class="field-error" id="lock-error" role="alert" hidden></p>
+    </section>
+
+    <p class="notice notice--warn" id="owner-unavailable" hidden>Owner mode is not set up on this server. You can still take the demo test.</p>
+
+    <form class="card" id="unlock-form" novalidate hidden>
+      <div class="field">
+        <label for="passcode">Passcode</label>
+        <input class="input" id="passcode" name="passcode" type="password" autocomplete="current-password" required aria-describedby="passcode-error" />
+        <p class="field-error" id="passcode-error" role="alert" hidden></p>
+      </div>
+      <button type="submit" class="btn btn--primary" id="unlock-btn">Unlock</button>
+    </form>
+
+    <p id="unlock-success" class="notice" role="status" hidden>Owner mode is on. Opening the practice page.</p>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/unlock-page.js';
+</script>

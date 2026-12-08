@@ -1,16 +1,119 @@
 ---
-// Placeholder until the UI slice lands.
+import Base from '../layouts/Base.astro';
+import HintRoundSelect from '../components/HintRoundSelect.astro';
+import { CONTENT_AREAS, CUSTOM_MAX, CUSTOM_MIN, FULL_EXAM_SIZE, WEAK_AREA_DEFAULT_SIZE } from '../../../server/contracts.js';
+import '../styles/home.css';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>MFT CS Practice</title>
-	</head>
-	<body>
-		<h1>MFT CS Practice</h1>
-		<p>Timed practice tests for the ETS Major Field Test in Computer Science.</p>
-	</body>
-</html>
+<Base title="MFT CS Practice" current="home">
+  <div class="page stack">
+    <div>
+      <h1>Practice for the MFT in Computer Science</h1>
+      <p class="page-lede">Randomized, timed multiple-choice tests. The full exam has {FULL_EXAM_SIZE} questions and two hours, like the real test.</p>
+    </div>
+
+    <p class="loading" id="home-loading">Checking for a test in progress.</p>
+
+    <div class="notice notice--error" id="home-error" hidden>
+      <p class="notice__title">The practice page could not reach the server</p>
+      <p id="home-error-text">Check your connection and try again.</p>
+      <p class="actions"><button type="button" class="btn" id="home-retry">Try again</button></p>
+    </div>
+
+    <section class="notice" id="resume-banner" aria-labelledby="resume-title" hidden>
+      <h2 id="resume-title">You have a test in progress</h2>
+      <p id="resume-text"></p>
+      <p class="actions">
+        <a class="btn btn--primary" id="resume-link" href="/test">Resume test</a>
+        <button type="button" class="btn btn--danger" id="abandon-btn">Abandon test</button>
+      </p>
+      <p class="field-error" id="resume-error" role="alert" hidden></p>
+    </section>
+
+    <section class="notice" id="demo-banner" aria-labelledby="demo-title" hidden>
+      <h2 id="demo-title">Demo mode</h2>
+      <p>Take a 10-question sample test. It is timed and graded, hints are available on request, and you get a full review at the end. Nothing is saved.</p>
+      <p>Owner mode is for the owner of this site: it saves history across devices and unlocks the full exam, custom tests, weak-area practice and review tests.</p>
+      <p class="actions">
+        <button type="button" class="btn btn--primary" id="demo-start">Start demo test</button>
+        <a class="btn btn--ghost" href="/unlock">Unlock owner mode</a>
+      </p>
+      <p class="field-error" id="demo-error" role="alert" hidden></p>
+    </section>
+
+    <section id="start-section" aria-labelledby="start-title" hidden>
+      <h2 id="start-title">Start a test</h2>
+      <p class="muted" id="owner-only-note" hidden>These tests need owner mode.</p>
+      <fieldset id="start-fieldset" class="start-grid">
+        <legend class="visually-hidden">Test types</legend>
+
+        <form class="card start-card" data-kind="full" novalidate>
+          <h3>Full exam</h3>
+          <p class="muted">{FULL_EXAM_SIZE} questions across all seven content areas, weighted like the real test. Two hours.</p>
+          <HintRoundSelect id="full-hint" selected={4} />
+          <button type="submit" class="btn btn--primary">Start full exam</button>
+          <p class="field-error" role="alert" data-form-error hidden></p>
+        </form>
+
+        <form class="card start-card" data-kind="custom" novalidate>
+          <h3>Custom test</h3>
+          <div class="field">
+            <label for="custom-count">Number of questions</label>
+            <input class="input input--short" id="custom-count" name="count" type="number" inputmode="numeric" min={CUSTOM_MIN} max={CUSTOM_MAX} value="20" required aria-describedby="custom-count-help custom-count-error" />
+            <p class="field-help" id="custom-count-help">From {CUSTOM_MIN} to {CUSTOM_MAX}.</p>
+            <p class="field-error" id="custom-count-error" hidden></p>
+          </div>
+          <fieldset class="field" id="custom-areas" aria-describedby="custom-areas-error">
+            <legend>Content areas</legend>
+            <div class="checks">
+              {CONTENT_AREAS.map((area) => (
+                <label class="check"><input type="checkbox" name="areas" value={area} checked />{area}</label>
+              ))}
+            </div>
+            <p class="field-error" id="custom-areas-error" hidden></p>
+          </fieldset>
+          <HintRoundSelect id="custom-hint" selected={3} />
+          <button type="submit" class="btn btn--primary">Start custom test</button>
+          <p class="field-error" role="alert" data-form-error hidden></p>
+        </form>
+
+        <form class="card start-card" data-kind="weak" novalidate>
+          <h3>Weak areas</h3>
+          <p class="muted">More questions from the areas you miss most, based on your history.</p>
+          <div class="field">
+            <label for="weak-count">Number of questions</label>
+            <input class="input input--short" id="weak-count" name="count" type="number" inputmode="numeric" min={CUSTOM_MIN} max={CUSTOM_MAX} value={WEAK_AREA_DEFAULT_SIZE} required aria-describedby="weak-count-help weak-count-error" />
+            <p class="field-help" id="weak-count-help">From {CUSTOM_MIN} to {CUSTOM_MAX}.</p>
+            <p class="field-error" id="weak-count-error" hidden></p>
+          </div>
+          <HintRoundSelect id="weak-hint" selected={3} />
+          <button type="submit" class="btn btn--primary">Start weak-area practice</button>
+          <p class="field-error" role="alert" data-form-error hidden></p>
+        </form>
+
+        <form class="card start-card" data-kind="review" novalidate>
+          <h3>Review missed or flagged</h3>
+          <fieldset class="field">
+            <legend>Questions to review</legend>
+            <label class="check"><input type="radio" name="reviewOf" value="missed" checked />Missed last time</label>
+            <label class="check"><input type="radio" name="reviewOf" value="flagged" />Flagged last time</label>
+            <label class="check"><input type="radio" name="reviewOf" value="both" />Missed or flagged</label>
+          </fieldset>
+          <div class="field">
+            <label for="review-count">Number of questions</label>
+            <input class="input input--short" id="review-count" name="count" type="number" inputmode="numeric" min={CUSTOM_MIN} max={CUSTOM_MAX} value="20" required aria-describedby="review-count-help review-count-error" />
+            <p class="field-help" id="review-count-help">From {CUSTOM_MIN} to {CUSTOM_MAX}.</p>
+            <p class="field-error" id="review-count-error" hidden></p>
+          </div>
+          <HintRoundSelect id="review-hint" selected={3} />
+          <button type="submit" class="btn btn--primary">Start review test</button>
+          <p class="field-error" role="alert" data-form-error hidden></p>
+        </form>
+      </fieldset>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/home-page.js';
+</script>

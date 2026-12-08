@@ -1,0 +1,68 @@
+---
+/**
+ * Shared page frame: skip link, site header with navigation, main landmark.
+ * `bare` drops the site header and footer for the test screen, which has its own bar.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  current?: 'home' | 'history' | 'notation' | 'cheat-sheet' | 'unlock' | '';
+  bare?: boolean;
+  description?: string;
+}
+
+const { title, current = '', bare = false, description = 'Timed practice tests for the ETS Major Field Test in Computer Science.' } = Astro.props;
+const navItems = [
+  { key: 'home', href: '/', label: 'Practice' },
+  { key: 'history', href: '/history', label: 'History' },
+  { key: 'notation', href: '/notation', label: 'Notation' },
+  { key: 'cheat-sheet', href: '/cheat-sheet', label: 'Cheat sheet' },
+  { key: 'unlock', href: '/unlock', label: 'Owner mode' },
+];
+const pageTitle = title === 'MFT CS Practice' ? title : `${title} · MFT CS Practice`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class={bare ? 'is-bare' : undefined}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {
+      !bare && (
+        <header class="site-header">
+          <div class="site-header__inner">
+            <a class="site-title" href="/">MFT CS Practice</a>
+            <nav class="site-nav" aria-label="Main">
+              <ul>
+                {navItems.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </header>
+      )
+    }
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class={bare ? 'site-footer site-footer--bare' : 'site-footer'}>
+      <p class="site-footer__privacy">This site stores no personal data about visitors; demo answers stay in your browser.</p>
+      {!bare && <p>Practice questions for personal study. Not affiliated with ETS.</p>}
+    </footer>
+  </body>
+</html>

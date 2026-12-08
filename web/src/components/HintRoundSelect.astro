@@ -1,0 +1,20 @@
+---
+/** Hint round picker used by the start forms. */
+interface Props {
+  id: string;
+  selected: 2 | 3 | 4;
+}
+const { id, selected } = Astro.props;
+const rounds = [
+  { value: 2, label: 'Hints on request (round 2)' },
+  { value: 3, label: 'Hints after the test (round 3)' },
+  { value: 4, label: 'Exam mode, no hints (round 4)' },
+];
+---
+
+<div class="field">
+  <label for={id}>Hints</label>
+  <select class="input" id={id} name="hintRound">
+    {rounds.map((round) => <option value={round.value} selected={round.value === selected}>{round.label}</option>)}
+  </select>
+</div>

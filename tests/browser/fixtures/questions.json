@@ -1,0 +1,815 @@
+{
+  "source": "data/seed/question-bank.json",
+  "questions": [
+    {
+      "pos": 0,
+      "id": "S1-Q13",
+      "content_area": "Programming",
+      "format": "code",
+      "stem": "What does this Java code print? An `int` is 32 bits and holds values up to 2147483647.",
+      "code": "int a = 50000;\nint p = a * a;\nlong q = (long) a * a;\nSystem.out.println(p + \" \" + q);",
+      "code_lang": "java",
+      "code_line_numbers": true,
+      "tables": [],
+      "figures": [],
+      "statements": [],
+      "group": null,
+      "options": [
+        {
+          "letter": "A",
+          "text": "-1794967296 2500000000"
+        },
+        {
+          "letter": "B",
+          "text": "0 2500000000"
+        },
+        {
+          "letter": "C",
+          "text": "1794967296 2500000000"
+        },
+        {
+          "letter": "D",
+          "text": "2147483647 2500000000"
+        },
+        {
+          "letter": "E",
+          "text": "2500000000 2500000000"
+        }
+      ]
+    },
+    {
+      "pos": 1,
+      "id": "S2-Q53",
+      "content_area": "Information Management",
+      "format": "exhibit",
+      "stem": "Which rows (depot and total) does the following query return?",
+      "code": "SELECT depot, SUM(qty)\nFROM Shipment\nWHERE item <> 'gears'\nGROUP BY depot\nHAVING SUM(qty) > 30\nORDER BY depot;",
+      "code_lang": "sql",
+      "code_line_numbers": false,
+      "tables": [
+        {
+          "rows": [
+            [
+              "id",
+              "depot",
+              "item",
+              "qty"
+            ],
+            [
+              "1",
+              "North",
+              "bolts",
+              "40"
+            ],
+            [
+              "2",
+              "North",
+              "nuts",
+              "10"
+            ],
+            [
+              "3",
+              "South",
+              "bolts",
+              "25"
+            ],
+            [
+              "4",
+              "South",
+              "nuts",
+              "NULL"
+            ],
+            [
+              "5",
+              "East",
+              "bolts",
+              "30"
+            ],
+            [
+              "6",
+              "North",
+              "gears",
+              "20"
+            ],
+            [
+              "7",
+              "East",
+              "nuts",
+              "15"
+            ],
+            [
+              "8",
+              "South",
+              "gears",
+              "35"
+            ]
+          ],
+          "caption": "Shipment"
+        }
+      ],
+      "figures": [],
+      "statements": [],
+      "group": {
+        "id": "S2-G53",
+        "intro": "The table Shipment below is stored in an SQL database; NULL means no quantity was recorded.",
+        "first_pos": 1,
+        "last_pos": 2
+      },
+      "options": [
+        {
+          "letter": "A",
+          "text": "East 45; North 50"
+        },
+        {
+          "letter": "B",
+          "text": "East 45; North 50; South 25"
+        },
+        {
+          "letter": "C",
+          "text": "East 45; North 70; South 60"
+        },
+        {
+          "letter": "D",
+          "text": "East 45"
+        },
+        {
+          "letter": "E",
+          "text": "North 50"
+        }
+      ]
+    },
+    {
+      "pos": 2,
+      "id": "S2-Q54",
+      "content_area": "Information Management",
+      "format": "standard",
+      "stem": "What value does `SELECT AVG(qty) FROM Shipment;` return for the same table?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [
+        {
+          "rows": [
+            [
+              "id",
+              "depot",
+              "item",
+              "qty"
+            ],
+            [
+              "1",
+              "North",
+              "bolts",
+              "40"
+            ],
+            [
+              "2",
+              "North",
+              "nuts",
+              "10"
+            ],
+            [
+              "3",
+              "South",
+              "bolts",
+              "25"
+            ],
+            [
+              "4",
+              "South",
+              "nuts",
+              "NULL"
+            ],
+            [
+              "5",
+              "East",
+              "bolts",
+              "30"
+            ],
+            [
+              "6",
+              "North",
+              "gears",
+              "20"
+            ],
+            [
+              "7",
+              "East",
+              "nuts",
+              "15"
+            ],
+            [
+              "8",
+              "South",
+              "gears",
+              "35"
+            ]
+          ],
+          "caption": "Shipment"
+        }
+      ],
+      "figures": [],
+      "statements": [],
+      "group": {
+        "id": "S2-G53",
+        "intro": "The table Shipment below is stored in an SQL database; NULL means no quantity was recorded.",
+        "first_pos": 1,
+        "last_pos": 2
+      },
+      "options": [
+        {
+          "letter": "A",
+          "text": "21.875"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "175"
+        },
+        {
+          "letter": "D",
+          "text": "NULL"
+        },
+        {
+          "letter": "E",
+          "text": "An error"
+        }
+      ]
+    },
+    {
+      "pos": 3,
+      "id": "S2-Q06",
+      "content_area": "Discrete Structures",
+      "format": "exhibit",
+      "stem": "What is the minimum number of colors needed to color the vertices so that every two adjacent vertices get different colors?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [],
+      "figures": [
+        {
+          "url": "/api/v1/figures/set2-q06-1.png",
+          "caption": "An undirected graph on vertices 1 to 6."
+        }
+      ],
+      "statements": [],
+      "group": {
+        "id": "S2-G6",
+        "intro": "The figure shows a simple undirected graph with six vertices numbered 1 to 6.",
+        "first_pos": 3,
+        "last_pos": 4
+      },
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        },
+        {
+          "letter": "E",
+          "text": "6"
+        }
+      ]
+    },
+    {
+      "pos": 4,
+      "id": "S2-Q07",
+      "content_area": "Discrete Structures",
+      "format": "standard",
+      "stem": "Which statement about Euler trails (walks that use every edge exactly once) in this graph is true?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [],
+      "figures": [
+        {
+          "url": "/api/v1/figures/set2-q06-1.png",
+          "caption": "An undirected graph on vertices 1 to 6."
+        }
+      ],
+      "statements": [],
+      "group": {
+        "id": "S2-G6",
+        "intro": "The figure shows a simple undirected graph with six vertices numbered 1 to 6.",
+        "first_pos": 3,
+        "last_pos": 4
+      },
+      "options": [
+        {
+          "letter": "A",
+          "text": "An Euler path exists; it must start at 3 and end at 4, or the reverse"
+        },
+        {
+          "letter": "B",
+          "text": "An Euler circuit exists, and it can start at any vertex"
+        },
+        {
+          "letter": "C",
+          "text": "An Euler circuit exists, but only one that starts at vertex 3"
+        },
+        {
+          "letter": "D",
+          "text": "An Euler path exists, and it can start at vertex 1"
+        },
+        {
+          "letter": "E",
+          "text": "Neither an Euler path nor an Euler circuit exists"
+        }
+      ]
+    },
+    {
+      "pos": 5,
+      "id": "S2-Q10",
+      "content_area": "Discrete Structures",
+      "format": "roman",
+      "stem": "Let S be the statement \"If a program is correct, then it terminates.\" Which of the following is (are) logically equivalent to S?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [],
+      "figures": [],
+      "statements": [
+        "If a program does not terminate, then it is not correct.",
+        "If a program terminates, then it is correct.",
+        "A program is correct only if it terminates."
+      ],
+      "group": null,
+      "options": [
+        {
+          "letter": "A",
+          "text": "I only"
+        },
+        {
+          "letter": "B",
+          "text": "II only"
+        },
+        {
+          "letter": "C",
+          "text": "I and II only"
+        },
+        {
+          "letter": "D",
+          "text": "I and III only"
+        },
+        {
+          "letter": "E",
+          "text": "II and III only"
+        }
+      ]
+    },
+    {
+      "pos": 6,
+      "id": "S2-Q42",
+      "content_area": "Systems",
+      "format": "exhibit",
+      "stem": "A round-robin scheduler uses a time quantum of 3 ms. Ignoring context-switch time, what is the average waiting time of the four processes?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [
+        {
+          "rows": [
+            [
+              "Process",
+              "Burst (ms)"
+            ],
+            [
+              "P1",
+              "5"
+            ],
+            [
+              "P2",
+              "3"
+            ],
+            [
+              "P3",
+              "8"
+            ],
+            [
+              "P4",
+              "2"
+            ]
+          ],
+          "caption": "All four processes arrive at time 0, in the order P1, P2, P3, P4."
+        }
+      ],
+      "figures": [],
+      "statements": [],
+      "group": null,
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.5 ms"
+        },
+        {
+          "letter": "B",
+          "text": "8.25 ms"
+        },
+        {
+          "letter": "C",
+          "text": "8.5 ms"
+        },
+        {
+          "letter": "D",
+          "text": "12.0 ms"
+        },
+        {
+          "letter": "E",
+          "text": "12.75 ms"
+        }
+      ]
+    },
+    {
+      "pos": 7,
+      "id": "D1-Q01",
+      "content_area": "Systems",
+      "format": "standard",
+      "stem": "Sizes: byte 1, short 2, int 4, long 8. An n-byte field must start at an offset divisible by n; fields are not reordered, and the struct's size is rounded up to a multiple of its largest field. How many bytes is one `struct { byte a; int b }`?",
+      "code": "",
+      "code_lang": "none",
+      "code_line_numbers": false,
+      "tables": [],
+      "figures": [],
+      "statements": [],
+      "group": null,
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ]
+    },
+    {
+      "pos": 8,
+      "id": "S1-Q41",
+      "content_area": "Programming",
+      "format": "exhibit",
+      "stem": "The code runs `bfs(1)` on the undirected graph in the figure. Neighbors of a vertex are examined in increasing order. What is printed?",
+      "code": "procedure bfs(start)\n    mark start as visited\n    enqueue(Q, start)\n    while (Q is not empty)\n        v ← dequeue(Q)\n        print v\n        for each neighbor w of v\n            if (w is not visited)\n                mark w as visited\n                enqueue(Q, w)\n            end if\n        end for\n    end while\nend bfs",
+      "code_lang": "pseudocode",
+      "code_line_numbers": true,
+      "tables": [],
+      "figures": [
+        {
+          "url": "/api/v1/figures/set1-q41-1.png",
+          "caption": "Figure for this question: an undirected graph on vertices 1 to 6."
+        }
+      ],
+      "statements": [],
+      "group": null,
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 2 4 3 5 6"
+        },
+        {
+          "letter": "B",
+          "text": "1 2 3 4 5 6"
+        },
+        {
+          "letter": "C",
+          "text": "1 2 3 6 5 4"
+        },
+        {
+          "letter": "D",
+          "text": "1 2 4 5 3 6"
+        },
+        {
+          "letter": "E",
+          "text": "1 4 2 5 3 6"
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "pos": 0,
+      "correctLetter": "A",
+      "hint": "Is 50000 * 50000 small enough to fit in an `int`, and in which type is each multiplication carried out?",
+      "explanation": [
+        "In `a * a` both operands are `int`, so the multiplication is done in 32 bits. The true product is 2,500,000,000.",
+        "That is larger than 2,147,483,647, so Java wraps around: 2,500,000,000 - 4,294,967,296 = -1,794,967,296.",
+        "In `(long) a * a`, the cast makes `a` a `long` first, so the product is done in 64 bits and stays 2,500,000,000.",
+        "The line prints `-1794967296 2500000000`."
+      ],
+      "keyIdea": "Java `int` arithmetic wraps around silently; to get a `long` result, convert an operand before the multiplication.",
+      "trap": "(E) 2500000000 2500000000 assumes the `int` product cannot overflow, but 2,500,000,000 does not fit in 32 bits.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": "This choice assumes the `int` product cannot overflow, but 2,500,000,000 does not fit in 32 bits."
+        }
+      ]
+    },
+    {
+      "pos": 1,
+      "correctLetter": "A",
+      "hint": "After the WHERE clause removes rows, what does each depot's group contain, and what is its sum?",
+      "explanation": [
+        "WHERE removes the two gears rows (ids 6 and 8), leaving six rows.",
+        "Group sums: East 30 + 15 = 45; North 40 + 10 = 50; South 25 + NULL = 25, because SUM skips NULL.",
+        "HAVING keeps sums above 30, which drops South. The result is East 45 and North 50."
+      ],
+      "keyIdea": "WHERE filters rows before grouping; HAVING filters whole groups after the aggregate is computed.",
+      "trap": "(C) East 45; North 70; South 60 ignores the WHERE clause, so the gears rows are still summed.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": "This choice ignores the WHERE clause, so the gears rows are still summed."
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 2,
+      "correctLetter": "B",
+      "hint": "How does an aggregate function such as AVG treat the row whose qty has no value?",
+      "explanation": [
+        "AVG skips NULL, so only the seven rows with a quantity count.",
+        "Their sum is 40 + 10 + 25 + 30 + 20 + 15 + 35 = 175.",
+        "175 / 7 = 25."
+      ],
+      "keyIdea": "Aggregate functions other than COUNT(*) ignore NULL, in both the sum and the count of rows.",
+      "trap": "(A) 21.875 divides 175 by all 8 rows, treating the NULL as if it were a zero.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": "This choice divides 175 by all 8 rows, treating the NULL as if it were a zero."
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 3,
+      "correctLetter": "B",
+      "hint": "Try giving colors to vertices 1, 2 and 3 first. What do you notice?",
+      "explanation": [
+        "Vertices 1, 2 and 3 are pairwise adjacent, so they need 3 different colors. At least 3 are required.",
+        "Three suffice: give 1, 2, 3 the colors red, blue, green, and give 4, 5, 6 red, blue, green. The only edge between the triangles is 3-4, which joins green and red.",
+        "The minimum is 3."
+      ],
+      "keyIdea": "A triangle forces at least 3 colors; an odd cycle means the graph is not bipartite.",
+      "trap": "(A) 2 assumes the graph is bipartite, but triangles 1-2-3 and 4-5-6 are odd cycles.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": "This choice assumes the graph is bipartite, but triangles 1-2-3 and 4-5-6 are odd cycles."
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 4,
+      "correctLetter": "A",
+      "hint": "Write down how many edges meet at each vertex. What do you notice?",
+      "explanation": [
+        "Degrees: vertices 1, 2, 5, 6 have degree 2; vertices 3 and 4 have degree 3. Exactly two vertices are odd.",
+        "The graph is connected, so an Euler path exists, but an Euler circuit needs every degree even, so none exists.",
+        "An Euler path must start and end at the two odd vertices, for example 3-1-2-3-4-5-6-4. The answer is (A) An Euler path exists; it must start at 3 and end at 4, or the reverse."
+      ],
+      "keyIdea": "A connected graph has an Euler path iff it has 0 or 2 odd-degree vertices; with 2, the path runs between them.",
+      "trap": "(B) An Euler circuit exists, and it can start at any vertex assumes a circuit exists, overlooking that vertices 3 and 4 have odd degree 3.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": "This choice assumes a circuit exists, overlooking that vertices 3 and 4 have odd degree 3."
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 5,
+      "correctLetter": "D",
+      "hint": "Which statements would still be true if some program terminates but is not correct?",
+      "explanation": [
+        "Take a program that terminates but is wrong. S holds for it, since it is not correct, but II says it must be correct, so II can fail while S holds.",
+        "I is the contrapositive of S, which is always equivalent to S.",
+        "\"P only if Q\" means P → Q, so III restates S. I and III are equivalent; the answer is (D) I and III only."
+      ],
+      "keyIdea": "An implication is equivalent to its contrapositive and to \"P only if Q\", but not to its converse.",
+      "trap": "(C) I and II only treats the converse (II) as equivalent to the original statement.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": "This choice treats the converse (II) as equivalent to the original statement."
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 6,
+      "correctLetter": "A",
+      "hint": "In what order do the processes get the CPU, and when does each one finish?",
+      "explanation": [
+        "Timeline: P1 0-3, P2 3-6 (done), P3 6-9, P4 9-11 (done), P1 11-13 (done), P3 13-16, P3 16-18 (done).",
+        "Finish times: P1 13, P2 6, P3 18, P4 11. Waiting = finish - burst: 8, 3, 10, 9.",
+        "Sum is 30, and 30 / 4 = 7.5 ms."
+      ],
+      "keyIdea": "Waiting time = turnaround time - burst time (when all arrive at 0).",
+      "trap": "(D) 12.0 ms is the average turnaround time (48 / 4), which still includes each process's own burst.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": "This choice is the average turnaround time (48 / 4), which still includes each process's own burst."
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 7,
+      "correctLetter": "C",
+      "hint": "An int can only start at 0, 4, 8, … Where is the first allowed spot after a?",
+      "explanation": [
+        "a takes offset 0. b is 4 bytes, so it must start at a multiple of 4; skip 1–3 (3 bytes of padding) and place b at 4–7.",
+        "The fields end at 8, already a multiple of 4 (the biggest field), so there is no tail padding. Size = 8."
+      ],
+      "keyIdea": "Place each field at the next offset divisible by its size.",
+      "trap": "(A) 5 adds the raw sizes and ignores padding.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": "This choice adds the raw sizes and ignores padding."
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": null
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        }
+      ]
+    },
+    {
+      "pos": 8,
+      "correctLetter": "A",
+      "hint": "Which vertices does the queue hold right after vertex 1 is processed, and in what order will they leave it?",
+      "explanation": [
+        "Print 1 and enqueue its neighbors 2 and 4: queue [2, 4].",
+        "Dequeue 2, print it, enqueue its unvisited neighbors 3 and 5: [4, 3, 5]. Dequeue 4, print it; its neighbors 1 and 5 are already visited.",
+        "Dequeue 3, print it, enqueue 6. Dequeue 5, print it (6 is already queued). Dequeue 6, print it.",
+        "The printed order is `1 2 4 3 5 6`."
+      ],
+      "keyIdea": "Breadth-first search uses a queue, so vertices are printed level by level, in the order they were enqueued.",
+      "trap": "(C) 1 2 3 6 5 4 is a depth-first order; a queue handles all neighbors of a vertex before going deeper.",
+      "optionNotes": [
+        {
+          "letter": "A",
+          "whyWrong": null
+        },
+        {
+          "letter": "B",
+          "whyWrong": null
+        },
+        {
+          "letter": "C",
+          "whyWrong": "This choice is a depth-first order; a queue handles all neighbors of a vertex before going deeper."
+        },
+        {
+          "letter": "D",
+          "whyWrong": null
+        },
+        {
+          "letter": "E",
+          "whyWrong": null
+        }
+      ]
+    }
+  ]
+}

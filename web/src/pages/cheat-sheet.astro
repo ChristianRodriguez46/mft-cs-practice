@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/cheat-sheet.md';
+import '../styles/prose.css';
+---
+
+<Base title="Cheat sheet" current="cheat-sheet">
+  <div class="page">
+    <section class="notice notice--warn" id="cheat-blocked" aria-labelledby="cheat-blocked-title" hidden>
+      <h1 id="cheat-blocked-title">The cheat sheet is closed during the exam</h1>
+      <p>An exam-mode test is in progress on this device. The real test has no notes, so the cheat sheet opens again when you submit.</p>
+      <p class="actions"><a class="btn btn--primary" href="/test">Back to the test</a></p>
+    </section>
+    <article class="prose" id="cheat-content">
+      <Content />
+    </article>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/cheat-sheet-page.js';
+</script>

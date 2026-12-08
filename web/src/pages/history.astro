@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/history.css';
+---
+
+<Base title="History" current="history">
+  <div class="page stack">
+    <div>
+      <h1>History</h1>
+      <p class="page-lede">Finished tests, how each content area is trending, time per question against the real test's pace, and the questions you miss most.</p>
+    </div>
+
+    <p class="loading" id="history-loading">Loading your history.</p>
+
+    <div class="notice notice--error" id="history-error" hidden>
+      <p class="notice__title">History could not load</p>
+      <p id="history-error-text">Check your connection and try again.</p>
+      <p class="actions"><button type="button" class="btn" id="history-retry">Try again</button></p>
+    </div>
+
+    <section class="notice" id="history-locked" hidden>
+      <p class="notice__title">History is for owner mode</p>
+      <p>History is saved only for the owner of this site. Visitors can take the demo test, which is not saved.</p>
+      <p class="actions"><a class="btn btn--primary" href="/unlock">Unlock owner mode</a> <a class="btn" href="/">Take the demo test</a></p>
+    </section>
+
+    <section id="history-empty" hidden>
+      <p>No finished tests yet. Your results appear here after you submit a test.</p>
+      <p class="actions"><a class="btn btn--primary" href="/">Start a test</a></p>
+    </section>
+
+    <div id="history-view" class="stack" hidden>
+      <section aria-labelledby="attempts-title">
+        <h2 id="attempts-title">Finished tests</h2>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="attempts-title">
+          <table class="data-table history-table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Score</th>
+                <th scope="col">Percent</th>
+                <th scope="col">Time used</th>
+                <th scope="col"><span class="visually-hidden">Review</span></th>
+              </tr>
+            </thead>
+            <tbody id="attempts-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="notice notice--warn" id="stats-error" hidden>Area trends and question stats could not load. The list of tests above is complete.</p>
+
+      <section aria-labelledby="trend-title" id="trend-section" hidden>
+        <h2 id="trend-title">Trend by content area</h2>
+        <p class="muted">Percent correct in each test, oldest to newest.</p>
+        <ul class="trend-list" id="trend-list"></ul>
+      </section>
+
+      <section aria-labelledby="pace-title" id="pace-section" hidden>
+        <h2 id="pace-title">Time per question by area</h2>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="pace-title">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Content area</th>
+                <th scope="col">Average per question</th>
+                <th scope="col">Compared with the 1:49 pace</th>
+              </tr>
+            </thead>
+            <tbody id="pace-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="missed-title" id="missed-section" hidden>
+        <h2 id="missed-title">Most-missed questions</h2>
+        <ol class="missed-list" id="missed-list"></ol>
+        <p class="muted" id="missed-empty" hidden>No missed questions yet.</p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/history-page.js';
+</script>

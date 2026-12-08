@@ -1,0 +1,29 @@
+/* History page. */
+.history-table td:last-child a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+
+.trend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.trend-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name latest" "chart chart" "values values";
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+}
+.trend__name { grid-area: name; font-weight: 600; }
+.trend__latest { grid-area: latest; font-variant-numeric: tabular-nums; }
+.trend__chart { grid-area: chart; width: 100%; height: 40px; }
+.trend__values { grid-area: values; font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; margin: 0; }
+.sparkline__axis { stroke: var(--color-hairline); stroke-width: 1; }
+.sparkline__line { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sparkline__dot { fill: var(--color-accent); }
+@media (min-width: 760px) {
+  .trend-list { grid-template-columns: 1fr 1fr; }
+}
+
+.missed-list { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); }
+.missed-list .muted { font-size: var(--text-sm); }
+.pace-over { color: var(--color-wrong); }
+.pace-under { color: var(--color-correct); }

@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/question.css';
+import '../styles/test.css';
+---
+
+<Base title="Test" bare>
+  <header slot="header" class="test-bar" id="test-bar" hidden>
+    <div class="test-bar__row">
+      <p class="test-bar__pos" aria-live="polite">
+        <strong id="pos-text">Question 1 of 1</strong>
+        <span class="test-bar__area" id="area-text"></span>
+      </p>
+      <div class="timer" id="timer" role="timer" aria-label="Time left">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
+        <span id="timer-text">2:00:00</span>
+        <span class="timer__left" id="timer-left" hidden>left</span>
+      </div>
+      <div class="test-bar__tools">
+        <button type="button" class="btn btn--ghost tool" id="flag-btn" aria-pressed="false" aria-keyshortcuts="F">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>
+          <span class="tool__text">Flag</span>
+        </button>
+        <button type="button" class="btn btn--ghost tool nav-open" id="nav-open" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>
+          <span class="tool__text">Questions</span>
+        </button>
+      </div>
+    </div>
+    <div class="test-bar__sub">
+      <p id="pace-text"></p>
+      <p id="save-status" role="status"></p>
+    </div>
+  </header>
+
+  <div class="test-layout">
+    <div class="test-main">
+      <div class="test-content">
+        <h1 class="visually-hidden">Practice test</h1>
+
+        <p class="loading" id="test-loading">Loading your test.</p>
+
+        <section id="test-empty" hidden>
+          <h2>No test in progress</h2>
+          <p id="test-empty-text">Start a test from the practice page.</p>
+          <p class="actions"><a class="btn btn--primary" href="/">Go to practice</a></p>
+        </section>
+
+        <section id="test-error" class="notice notice--error" hidden>
+          <p class="notice__title">The test could not load</p>
+          <p id="test-error-text">Check your connection and try again.</p>
+          <p class="actions"><button type="button" class="btn" id="test-retry">Try again</button></p>
+        </section>
+
+        <div id="test-view" hidden>
+          <div class="notice notice--warn time-notice" id="time-notice" role="status" aria-live="polite"></div>
+          <div id="attempt-notes"></div>
+
+          <article class="question" aria-labelledby="q-heading">
+            <h2 class="q-heading" id="q-heading" tabindex="-1">Question 1</h2>
+            <div class="q-body" id="q-body"></div>
+            <div class="hint-box" id="hint-box" hidden>
+              <p class="hint-box__title">Hint</p>
+              <p id="hint-text"></p>
+            </div>
+            <fieldset class="options" id="options" aria-describedby="q-heading">
+              <legend class="visually-hidden">Answer choices</legend>
+            </fieldset>
+            <div class="q-tools">
+              <button type="button" class="btn" id="guess-btn" aria-pressed="false" aria-keyshortcuts="G">Mark as guess</button>
+              <button type="button" class="btn" id="hint-btn" aria-keyshortcuts="H" hidden>Show hint</button>
+              <button type="button" class="btn btn--ghost" id="clear-btn" hidden>Clear answer</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <nav class="bottom-bar" id="bottom-bar" aria-label="Question navigation" hidden>
+        <button type="button" class="btn" id="prev-btn">Previous</button>
+        <p class="bottom-bar__keys">Keys: <kbd>A</kbd> to <kbd>E</kbd> choose · <kbd>F</kbd> flag · <kbd>G</kbd> guess · <kbd>←</kbd> <kbd>→</kbd> move</p>
+        <button type="button" class="btn btn--primary" id="next-btn">Next</button>
+      </nav>
+    </div>
+
+    <aside class="rail" id="rail" aria-labelledby="rail-title" hidden>
+      <div class="rail__inner">
+        <h2 class="navigator__title" id="rail-title">Questions <span class="navigator__count" id="rail-count"></span></h2>
+        <div data-nav-legend></div>
+        <ul class="nav-grid" id="rail-grid"></ul>
+        <div class="navigator__actions">
+          <button type="button" class="btn btn--primary" data-submit-open>Submit test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="nav-sheet" id="nav-dialog" aria-labelledby="sheet-title">
+    <h2 class="navigator__title" id="sheet-title">Questions <span class="navigator__count" id="sheet-count"></span></h2>
+    <div data-nav-legend></div>
+    <ul class="nav-grid" id="sheet-grid"></ul>
+    <div class="navigator__actions">
+      <button type="button" class="btn" id="nav-close">Close</button>
+      <button type="button" class="btn btn--primary" data-submit-open>Submit test</button>
+    </div>
+  </dialog>
+
+  <dialog id="submit-dialog" aria-labelledby="submit-title" aria-describedby="submit-summary">
+    <h2 id="submit-title">Submit this test?</h2>
+    <p id="submit-summary"></p>
+    <p class="field-error" id="submit-error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn" id="submit-cancel">Keep working</button>
+      <button type="button" class="btn btn--primary" id="submit-confirm">Submit test</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/test-page.js';
+</script>

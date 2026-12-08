@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/question.css';
+import '../styles/review.css';
+---
+
+<Base title="Review answers">
+  <div class="page">
+    <h1>Review answers</h1>
+
+    <p class="loading" id="review-loading">Loading your answers.</p>
+
+    <div class="notice notice--error" id="review-error" hidden>
+      <p class="notice__title">The review could not load</p>
+      <p id="review-error-text">Check your connection and try again.</p>
+      <p class="actions"><button type="button" class="btn" id="review-retry">Try again</button></p>
+    </div>
+
+    <section id="review-empty" hidden>
+      <p id="review-empty-text">There is no finished test to review here. Finished tests are listed on the history page.</p>
+      <p class="actions"><a class="btn btn--primary" href="/">Go to practice</a> <a class="btn" href="/history">History</a></p>
+    </section>
+
+    <div id="review-view" hidden>
+      <p class="review-summary"><span id="review-score"></span> <a id="results-link" href="/results">Back to results</a></p>
+      <fieldset class="filters">
+        <legend>Show</legend>
+        <div class="filters__options" id="filters"></div>
+      </fieldset>
+      <p class="status-line" id="filter-status" role="status"></p>
+      <ol class="review-list" id="review-list"></ol>
+      <p id="filter-empty" class="notice" hidden>No questions match this filter.</p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/review-page.js';
+</script>
