@@ -24,7 +24,8 @@
     "lint": "eslint .",
     "check": "tsc -p jsconfig.json",
     "verify": "npm run bank:validate && npm run bank:verify && npm test && npm run lint && npm run check && npm run build && npm run test:browser",
-    "bank:verify": "node scripts/verify-bank/run.js"
+    "bank:verify": "node scripts/verify-bank/run.js",
+    "history:export": "node --env-file-if-exists=.env scripts/export-history.js"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
