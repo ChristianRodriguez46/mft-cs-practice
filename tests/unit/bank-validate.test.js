@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateBank, decodePngDataUri } from '../../scripts/bank-validate.js';
+import { validateBank, decodePngDataUri, looksBlankPng } from '../../scripts/bank-validate.js';
 import { chooseOrder, tokenizeLetterCitations, whyWrongFromTrap, migrateBank } from '../../scripts/migrate-seed-v2.js';
 
 const seed = JSON.parse(readFileSync(new URL('../../data/seed/question-bank.json', import.meta.url), 'utf8'));
@@ -168,6 +168,15 @@ describe('validateBank', () => {
     assertHasError(errorsAfter((b) => { question(b, 'S1-Q41').figures[0].file = 'figures/missing-1.png'; }), /is not in figures.json/);
     assertHasError(errorsAfter((_b, f) => { f['figures/set1-q41-1.png'] = 'data:image/gif;base64,R0lGOD=='; }), /is not a PNG data URI/);
     assertHasError(errorsAfter((_b, f) => { f['figures/set1-q41-1.png'] = 'data:image/png;base64,AAAAAAAAAAAA'; }), /is not a PNG data URI/);
+  });
+
+  test('a blank figure is refused', () => {
+    // 567x378 header followed by a few hundred bytes: the size the blank DFA figure had
+    const header = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+    const blank = Buffer.concat([header.subarray(0, 16), Buffer.from([0, 0, 2, 55, 0, 0, 1, 122]), Buffer.alloc(700)]);
+    assert.equal(looksBlankPng(new Uint8Array(blank)), true);
+    assertHasError(errorsAfter((_b, f) => { f['figures/set1-q41-1.png'] = `data:image/png;base64,${blank.toString('base64')}`; }), /looks blank/);
+    for (const value of Object.values(figures)) assert.equal(looksBlankPng(/** @type {Uint8Array} */ (decodePngDataUri(value))), false);
   });
 
   test('demo questions are ungrouped and cover every area', () => {

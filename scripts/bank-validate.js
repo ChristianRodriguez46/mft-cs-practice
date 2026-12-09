@@ -22,6 +22,11 @@ const OPTION_ID = /^o\d{1,2}$/;
 const GROUP_ID = /^[A-Z0-9-]{1,20}$/;
 const PNG_DATA_URI_PREFIX = 'data:image/png;base64,';
 const PNG_SIGNATURE = Object.freeze([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+/**
+ * A drawn figure compresses to well over this many bytes per pixel (real
+ * ones measure about 0.08); a blank or near-blank image falls far below it.
+ */
+const MIN_FIGURE_BYTES_PER_PIXEL = 0.01;
 const MIN_POOL_SIZE = 4;
 const MAX_POOL_SIZE = 7;
 const MIN_EXPLANATION_STEPS = 2;
@@ -72,6 +77,19 @@ export function decodePngDataUri(value) {
   const bytes = new Uint8Array(Buffer.from(base64, 'base64'));
   if (bytes.length < PNG_SIGNATURE.length || !PNG_SIGNATURE.every((byte, index) => bytes[index] === byte)) return null;
   return bytes;
+}
+
+/**
+ * True when a PNG is so small for its size in pixels that it is almost
+ * certainly blank (one flat color), which would show the student nothing.
+ * @param {Uint8Array} bytes  a PNG with a valid signature
+ * @returns {boolean}
+ */
+export function looksBlankPng(bytes) {
+  if (bytes.length < 24) return true;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const pixels = view.getUint32(16) * view.getUint32(20);
+  return pixels > 0 && bytes.length / pixels < MIN_FIGURE_BYTES_PER_PIXEL;
 }
 
 /**
@@ -312,7 +330,11 @@ export function validateBank(bank, figures) {
   }
   for (const [key, value] of Object.entries(figures)) {
     if (!FIGURE_KEY.test(key)) errors.push(`figures.json key "${key.slice(0, 80)}" does not match the figure key pattern`);
-    else if (!decodePngDataUri(value)) errors.push(`figures.json entry "${key}" is not a PNG data URI`);
+    else {
+      const bytes = decodePngDataUri(value);
+      if (!bytes) errors.push(`figures.json entry "${key}" is not a PNG data URI`);
+      else if (looksBlankPng(bytes)) errors.push(`figures.json entry "${key}" looks blank (nothing drawn)`);
+    }
   }
   const objects = questions.filter(isPlainObject);
   validateGroups(objects, errors);
