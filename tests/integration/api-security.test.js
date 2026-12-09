@@ -240,7 +240,8 @@ test('demo: token hides the selection, rejects tampering and expiry, writes noth
     assert.match(token, /^[A-Za-z0-9_-]+$/);
     const decoded = Buffer.from(token, 'base64url').toString('latin1');
     for (const question of view.questions) assert.ok(!decoded.includes(question.id), 'question id readable in token');
-    assert.doesNotMatch(decoded, /o\d|"q"|"s"|correct/);
+    // Quoted, as JSON would hold them: bare `o` + digit turns up in random ciphertext by chance.
+    assert.doesNotMatch(decoded, /"o\d{1,2}"|"q"|"s"|correct/);
 
     const hint = await api.call('POST', '/api/v1/demo/hint', { body: { token, pos: 0 } });
     assert.equal(hint.status, 200);
