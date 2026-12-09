@@ -93,6 +93,25 @@ import { MIGRATIONS } from './migrations/index.js';
  */
 
 /**
+ * @typedef {import('../contracts.js').NewReportRequest & { id: string, createdAt: number }} NewReport
+ */
+
+/**
+ * @typedef {object} ReportRecord
+ * @property {string} id
+ * @property {number} createdAt
+ * @property {string} questionId
+ * @property {string | null} attemptId
+ * @property {'test' | 'review'} page
+ * @property {import('../contracts.js').ReportKind} kind
+ * @property {string} message
+ * @property {string[]} figures
+ * @property {string | null} viewport
+ * @property {'open' | 'fixed'} status
+ * @property {number | null} fixedAt
+ */
+
+/**
  * @typedef {object} HistoryRepository
  * @property {() => Promise<boolean>} ping
  * @property {() => Promise<void>} ready
@@ -109,7 +128,10 @@ import { MIGRATIONS } from './migrations/index.js';
  * @property {() => Promise<HistorySnapshot>} snapshot
  * @property {(limit?: number) => Promise<AttemptSummary[]>} listAttempts
  * @property {() => Promise<HistoryStats>} stats
- * @property {() => Promise<{ exportedAt: string, schemaVersion: number, attempts: Record<string, unknown>[], items: Record<string, unknown>[] }>} exportAll
+ * @property {(report: NewReport) => Promise<void>} addReport
+ * @property {(options: { includeFixed: boolean, limit?: number }) => Promise<ReportRecord[]>} listReports   Newest first.
+ * @property {(id: string, atMs: number) => Promise<boolean>} markReportFixed   false when no open report has this id.
+ * @property {() => Promise<{ exportedAt: string, schemaVersion: number, attempts: Record<string, unknown>[], items: Record<string, unknown>[], reports: Record<string, unknown>[] }>} exportAll
  * @property {() => void} close
  */
 
@@ -179,6 +201,13 @@ const SQL_EXPORT_ATTEMPTS = ['SELECT', ATTEMPT_COLUMNS, 'FROM attempts ORDER BY 
 const SQL_EXPORT_ITEMS = `SELECT attempt_id, pos, question_id, content_area, shown_options, chosen_letter, flagged, guessed,
     hinted, time_ms, updated_at, is_correct
   FROM attempt_items ORDER BY attempt_id, pos`;
+const REPORT_COLUMNS = 'id, created_at, question_id, attempt_id, page, kind, message, figures_json, viewport, status, fixed_at';
+const SQL_INSERT_REPORT = `INSERT INTO problem_reports (id, created_at, question_id, attempt_id, page, kind, message, figures_json, viewport)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+const SQL_LIST_OPEN_REPORTS = ['SELECT', REPORT_COLUMNS, "FROM problem_reports WHERE status = 'open' ORDER BY created_at DESC LIMIT ?"].join(' ');
+const SQL_LIST_ALL_REPORTS = ['SELECT', REPORT_COLUMNS, 'FROM problem_reports ORDER BY created_at DESC LIMIT ?'].join(' ');
+const SQL_FIX_REPORT = "UPDATE problem_reports SET status = 'fixed', fixed_at = ? WHERE id = ? AND status = 'open'";
+const SQL_EXPORT_REPORTS = ['SELECT', REPORT_COLUMNS, 'FROM problem_reports ORDER BY created_at'].join(' ');
 const SQL_PING = 'SELECT 1 AS ok';
 
 const DEFAULT_LIST_LIMIT = 200;
@@ -412,13 +441,31 @@ export function openHistory({ url, authToken }) {
       return { paceMsPerQuestion: PACE_MS_PER_QUESTION, areas: [...areas.values()], questions };
     },
 
+    async addReport(report) {
+      await query(SQL_INSERT_REPORT, [
+        report.id, report.createdAt, report.questionId, report.attemptId, report.page, report.kind,
+        report.message, JSON.stringify(report.figures), report.viewport,
+      ]);
+    },
+
+    async listReports({ includeFixed, limit = DEFAULT_LIST_LIMIT }) {
+      const { rows } = await query(includeFixed ? SQL_LIST_ALL_REPORTS : SQL_LIST_OPEN_REPORTS, [limit]);
+      return rows.map(toReport);
+    },
+
+    async markReportFixed(id, atMs) {
+      const result = await query(SQL_FIX_REPORT, [atMs, id]);
+      return result.rowsAffected === 1;
+    },
+
     async exportAll() {
-      const [attempts, items] = await Promise.all([query(SQL_EXPORT_ATTEMPTS), query(SQL_EXPORT_ITEMS)]);
+      const [attempts, items, reports] = await Promise.all([query(SQL_EXPORT_ATTEMPTS), query(SQL_EXPORT_ITEMS), query(SQL_EXPORT_REPORTS)]);
       return {
         exportedAt: new Date().toISOString(),
         schemaVersion: MIGRATIONS[MIGRATIONS.length - 1].version,
         attempts: attempts.rows.map((row) => plainRow(row, attempts.columns)),
         items: items.rows.map((row) => plainRow(row, items.columns)),
+        reports: reports.rows.map((row) => plainRow(row, reports.columns)),
       };
     },
 
@@ -470,6 +517,26 @@ function toItem(row) {
     hinted: Number(row.hinted) === 1,
     timeMs: Number(row.time_ms),
     isCorrect: row.is_correct === null ? null : Number(row.is_correct) === 1,
+  };
+}
+
+/**
+ * @param {Row} row
+ * @returns {ReportRecord}
+ */
+function toReport(row) {
+  return {
+    id: String(row.id),
+    createdAt: Number(row.created_at),
+    questionId: String(row.question_id),
+    attemptId: row.attempt_id === null ? null : String(row.attempt_id),
+    page: /** @type {'test' | 'review'} */ (String(row.page)),
+    kind: /** @type {import('../contracts.js').ReportKind} */ (String(row.kind)),
+    message: String(row.message),
+    figures: parseStringList(row.figures_json),
+    viewport: row.viewport === null ? null : String(row.viewport),
+    status: row.status === 'fixed' ? 'fixed' : 'open',
+    fixedAt: row.fixed_at === null ? null : Number(row.fixed_at),
   };
 }
 

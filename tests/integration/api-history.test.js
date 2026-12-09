@@ -4,6 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { CONTENT_AREAS, PACE_MS_PER_QUESTION } from '../../server/contracts.js';
 import { openHistory } from '../../server/db/history.js';
+import { MIGRATIONS } from '../../server/db/migrations/index.js';
 import {
   START_MS, correctLetterOf, countRows, createWorkspace, startApi, wrongLetter,
 } from '../helpers/api.js';
@@ -126,7 +127,7 @@ test('migrations are idempotent and recorded once', async () => {
   try {
     await Promise.all([one.ready(), two.ready()]);
     await one.ready();
-    assert.equal((await countRows(url)).schema_migrations, 1);
+    assert.equal((await countRows(url)).schema_migrations, MIGRATIONS.length);
   } finally {
     one.close();
     two.close();

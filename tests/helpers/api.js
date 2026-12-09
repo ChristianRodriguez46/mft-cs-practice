@@ -116,7 +116,7 @@ export async function countRows(historyUrl) {
   try {
     /** @type {Record<string, number>} */
     const counts = {};
-    for (const table of ['attempts', 'attempt_items', 'login_failures', 'schema_migrations']) {
+    for (const table of ['attempts', 'attempt_items', 'login_failures', 'problem_reports', 'schema_migrations']) {
       const sql = ['SELECT COUNT(*) AS n FROM ', table].join('');
       const result = await client.execute(sql);
       counts[table] = Number(result.rows[0].n);

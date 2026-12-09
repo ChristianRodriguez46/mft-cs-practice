@@ -356,3 +356,60 @@ export function parsePos(raw) {
 export function isAttemptId(raw) {
   return typeof raw === 'string' && ATTEMPT_ID.test(raw);
 }
+
+// ---------------------------------------------------------------------------
+// Problem reports: the owner flags a question that shows or reads wrong
+// ---------------------------------------------------------------------------
+
+/** What kind of problem a report describes. */
+export const REPORT_KINDS = Object.freeze(['figure', 'display', 'answer', 'wording', 'other']);
+/** @typedef {'figure' | 'display' | 'answer' | 'wording' | 'other'} ReportKind */
+export const REPORT_PAGES = Object.freeze(['test', 'review']);
+/** How each figure of the question looked when the report was sent. */
+export const FIGURE_STATES = Object.freeze(['loaded', 'blank', 'failed', 'loading']);
+export const REPORT_MESSAGE_MAX = 1000;
+const MAX_REPORT_FIGURES = 6;
+const VIEWPORT = /^\d{2,5}x\d{2,5}$/;
+
+/**
+ * @typedef {object} NewReportRequest
+ * @property {string} questionId
+ * @property {string | null} attemptId
+ * @property {'test' | 'review'} page
+ * @property {ReportKind} kind
+ * @property {string} message           May be empty; at most REPORT_MESSAGE_MAX characters.
+ * @property {('loaded' | 'blank' | 'failed' | 'loading')[]} figures
+ * @property {string | null} viewport    Window size such as "390x844".
+ */
+
+/**
+ * @param {unknown} body
+ * @returns {Result<NewReportRequest>}
+ */
+export function validateReport(body) {
+  /** @type {string[]} */
+  const errors = [];
+  if (!isPlainObjectWith(body, ['questionId', 'attemptId', 'page', 'kind', 'message', 'figures', 'viewport'], errors)) return { ok: false, errors };
+  const { questionId, attemptId, page, kind, message, figures, viewport } = body;
+  if (typeof questionId !== 'string' || !QUESTION_ID.test(questionId)) errors.push('questionId must be a question id');
+  if (attemptId !== null && (typeof attemptId !== 'string' || !ATTEMPT_ID.test(attemptId))) errors.push('attemptId must be an attempt id or null');
+  if (typeof page !== 'string' || !REPORT_PAGES.includes(page)) errors.push('page must be test or review');
+  if (typeof kind !== 'string' || !REPORT_KINDS.includes(kind)) errors.push('kind is not valid');
+  if (typeof message !== 'string' || message.length > REPORT_MESSAGE_MAX) errors.push(`message must be text of at most ${REPORT_MESSAGE_MAX} characters`);
+  if (!Array.isArray(figures) || figures.length > MAX_REPORT_FIGURES || !figures.every((f) => typeof f === 'string' && FIGURE_STATES.includes(f))) {
+    errors.push('figures must be a short list of figure states');
+  }
+  if (viewport !== null && (typeof viewport !== 'string' || !VIEWPORT.test(viewport))) errors.push('viewport must look like 390x844 or be null');
+  if (errors.length) return { ok: false, errors };
+  const value = /** @type {NewReportRequest} */ (body);
+  return { ok: true, value: { ...value, message: value.message.trim() } };
+}
+
+/**
+ * Route parameter for a report id (a random UUID, like attempt ids).
+ * @param {unknown} raw
+ * @returns {raw is string}
+ */
+export function isReportId(raw) {
+  return typeof raw === 'string' && ATTEMPT_ID.test(raw);
+}

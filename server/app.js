@@ -9,6 +9,7 @@ import { createDemoRouter } from './routes/demo.js';
 import { createFiguresRouter } from './routes/figures.js';
 import { createHealthRouter } from './routes/health.js';
 import { createHistoryRouter } from './routes/history.js';
+import { createReportsRouter } from './routes/reports.js';
 import { createSessionRouter } from './routes/session.js';
 
 /** Default request limits per client IP per minute (memory store, per instance). */
@@ -98,6 +99,7 @@ export function createApp({ config, bank, history, now, limits }) {
   api.use(createAttemptsRouter(ctx));
   api.use(createDemoRouter(ctx));
   api.use(createHistoryRouter(ctx));
+  api.use(createReportsRouter(ctx));
   api.use(createFiguresRouter(ctx));
 
   api.use((_req, res) => {

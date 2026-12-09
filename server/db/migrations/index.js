@@ -58,4 +58,24 @@ export const MIGRATIONS = Object.freeze([
       'CREATE INDEX IF NOT EXISTS login_failures_by_ip ON login_failures (ip_hash, at)',
     ],
   },
+  {
+    version: 2,
+    description: 'problem reports on questions',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS problem_reports (
+        id TEXT PRIMARY KEY,
+        created_at INTEGER NOT NULL,
+        question_id TEXT NOT NULL,
+        attempt_id TEXT,
+        page TEXT NOT NULL CHECK (page IN ('test', 'review')),
+        kind TEXT NOT NULL CHECK (kind IN ('figure', 'display', 'answer', 'wording', 'other')),
+        message TEXT NOT NULL,
+        figures_json TEXT NOT NULL DEFAULT '[]',
+        viewport TEXT,
+        status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'fixed')),
+        fixed_at INTEGER
+      )`,
+      'CREATE INDEX IF NOT EXISTS problem_reports_by_status ON problem_reports (status, created_at)',
+    ],
+  },
 ]);
