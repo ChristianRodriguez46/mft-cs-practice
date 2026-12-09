@@ -7,6 +7,7 @@ import { CONTENT_AREAS, PACE_MS_PER_QUESTION } from '../../../server/contracts.j
 import { describeFailure, paths, requestApi } from '../lib/api.js';
 import { SVG_NS, byId, clearEl, createEl } from '../lib/dom.js';
 import { formatDateTime, formatDuration, formatPercent, labelForKind, percentOf } from '../lib/format.js';
+import { loadReports } from './history-reports.js';
 
 const MISSED_LIST_SIZE = 10;
 const TREND_POINTS = 10;
@@ -195,6 +196,7 @@ async function load() {
     ui.locked.hidden = false;
     return;
   }
+  void loadReports();
   if (history.status !== 200 || !history.data) {
     ui.errorText.textContent = describeFailure(history);
     ui.error.hidden = false;

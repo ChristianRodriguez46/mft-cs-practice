@@ -6,6 +6,7 @@ import { describeFailure, paths, requestApi } from '../lib/api.js';
 import { SVG_NS, byId, clearEl, createEl, createRichEl } from '../lib/dom.js';
 import { formatDuration, formatPercent } from '../lib/format.js';
 import { renderQuestionBody } from '../lib/question-view.js';
+import { createReportButton } from '../lib/report.js';
 import { attemptQuery, loadReviewData } from '../lib/review-data.js';
 
 const FILTERS = /** @type {const} */ ([
@@ -32,8 +33,8 @@ const ui = {
   filterEmpty: byId('filter-empty'),
 };
 
-/** @type {{ items: any[], hintRound: number | null, isDemo: boolean }} */
-const state = { items: [], hintRound: null, isDemo: false };
+/** @type {{ items: any[], hintRound: number | null, isDemo: boolean, attemptId: string | null }} */
+const state = { items: [], hintRound: null, isDemo: false, attemptId: null };
 
 /**
  * Small check or cross icon next to the verdict word.
@@ -146,7 +147,10 @@ function renderItem(item, index) {
   } else {
     practice.addEventListener('click', () => void practiceTopic(String(question.id), practice, status));
   }
-  article.appendChild(createEl('div', { class: 'review-item__actions' }, [practice, status]));
+  const report = state.isDemo ? null : createReportButton(() => ({
+    questionId: String(question.id), attemptId: state.attemptId, page: 'review', label: `Question ${index + 1}`, root: article,
+  }));
+  article.appendChild(createEl('div', { class: 'review-item__actions' }, [practice, report, status]));
   return createEl('li', {}, [article]);
 }
 
@@ -217,6 +221,7 @@ async function load() {
   state.items = items;
   state.hintRound = hintRound;
   state.isDemo = isDemo;
+  state.attemptId = isDemo ? null : result.data.attemptId;
   ui.score.textContent = `${score.correct ?? 0} of ${score.total ?? 0} correct (${formatPercent(Number(score.percent) || 0)}).`;
   ui.resultsLink.href = `/results${attemptQuery(result.data)}`;
   clearEl(ui.list);

@@ -27,3 +27,9 @@
 .missed-list .muted { font-size: var(--text-sm); }
 .pace-over { color: var(--color-wrong); }
 .pace-under { color: var(--color-correct); }
+
+/* Problem reports */
+.report-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.report-item { border: var(--border-width) solid var(--color-hairline); border-radius: var(--radius-lg); padding: var(--space-4); background: var(--color-surface); }
+.report-item p { margin: 0 0 var(--space-2); }
+.report-item__note { margin: 0 0 var(--space-2); padding-left: var(--space-3); border-left: 3px solid var(--color-hairline); white-space: pre-wrap; }

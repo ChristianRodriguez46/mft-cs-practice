@@ -26,6 +26,8 @@ const DEMO_TOKEN = 'fake-demo-token';
  * @property {boolean} [submitted]           The attempt is already submitted (review data available).
  * @property {boolean} [emptyHistory]
  * @property {number} [rateLimitAfter]       POST /session answers 429 after this many tries.
+ * @property {boolean} [brokenFigures]       Every figure request answers 404.
+ * @property {any[]} [reports]               Open problem reports the history page lists.
  */
 
 /**
@@ -143,6 +145,8 @@ export async function mockApi(page, options = {}) {
     submittedScore: /** @type {any} */ (null),
     sessionTries: 0,
     rejectedWrites: 0,
+    /** @type {any[]} */
+    reports: [...(options.reports ?? [])],
     /** @param {string} path */
     callsTo(path) {
       return this.calls.filter((call) => call.path === path);
@@ -204,7 +208,7 @@ export async function mockApi(page, options = {}) {
     }
     if (path.startsWith('/figures/')) {
       const file = path.replace('/figures/', '');
-      if (!/^[a-z0-9-]+\.png$/.test(file)) return reply(404, { error: 'not_found' });
+      if (options.brokenFigures || !/^[a-z0-9-]+\.png$/.test(file)) return reply(404, { error: 'not_found' });
       return route.fulfill({ status: 200, contentType: 'image/png', body: readFileSync(`${fixtureDir}figures/${file}`) });
     }
     if (path === '/session') {
@@ -272,6 +276,19 @@ export async function mockApi(page, options = {}) {
         attempts.unshift({ id: ATTEMPT_ID, kind: options.kind ?? 'full', hintRound: options.hintRound ?? 3, startedAt: new Date(startedAtMs).toISOString(), submittedAt: new Date(startedAtMs + api.submittedScore.timeUsedMs).toISOString(), ...api.submittedScore, byArea: undefined, byIndicator: undefined });
       }
       return reply(200, { attempts });
+    }
+    if (path === '/reports') {
+      if (!api.owner) return reply(401, { error: 'owner_only' });
+      if (method === 'GET') return reply(200, { reports: api.reports });
+      const id = `00000000-0000-4000-8000-${String(api.reports.length + 1).padStart(12, '0')}`;
+      api.reports.unshift({ ...body, id, createdAt: new Date(nowMs()).toISOString(), status: 'open', fixedAt: null, question: null });
+      return reply(201, { id });
+    }
+    const fixedMatch = path.match(/^\/reports\/([^/]+)\/fixed$/);
+    if (fixedMatch) {
+      const before = api.reports.length;
+      api.reports = api.reports.filter((report) => report.id !== fixedMatch[1]);
+      return reply(api.reports.length < before ? 204 : 404);
     }
     if (path === '/stats') {
       if (!api.owner) return reply(401, { error: 'owner_only' });

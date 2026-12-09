@@ -65,6 +65,7 @@
   border: var(--border-width) solid var(--color-hairline);
   border-radius: var(--radius-lg);
 }
+.q-figure__failed { margin: 0; padding: var(--space-4); border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-lg); color: var(--color-text-muted); font-size: var(--text-md); }
 .q-figure__caption { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
 .q-figure__zoom { display: inline-flex; align-items: center; min-height: var(--tap-min); }
 @media (min-width: 1024px) {

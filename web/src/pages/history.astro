@@ -79,6 +79,17 @@ import '../styles/history.css';
         <p class="muted" id="missed-empty" hidden>No missed questions yet.</p>
       </section>
     </div>
+
+    <section aria-labelledby="reports-title" id="reports-section" hidden>
+      <h2 id="reports-title">Problem reports</h2>
+      <p class="muted">Questions you reported from a test or review. Copy the open reports to share them, then mark each one fixed once it is.</p>
+      <p class="actions">
+        <button type="button" class="btn btn--primary" id="reports-copy">Copy open reports</button>
+        <span class="status-line" id="reports-status" role="status"></span>
+      </p>
+      <ul class="report-list" id="reports-list"></ul>
+      <p class="muted" id="reports-empty" hidden>No open reports.</p>
+    </section>
   </div>
 </Base>
 

@@ -102,9 +102,22 @@ export function renderDataTable(table, fallbackCaption) {
 export function renderFigure(figure) {
   const caption = figure?.caption || 'Figure for this question.';
   const url = typeof figure?.url === 'string' && figure.url.startsWith('/') ? figure.url : '';
-  const img = createEl('img', { src: url, alt: caption, class: 'q-figure__img', loading: 'eager', decoding: 'async' });
+  const img = createEl('img', { src: url, alt: caption, class: 'q-figure__img', loading: 'eager', decoding: 'async', 'data-state': 'loading' });
+  const failed = createEl('p', { class: 'q-figure__failed', role: 'status', hidden: true, text: 'This figure did not load. Reload the page to try again.' });
+  const markFailed = () => {
+    img.dataset.state = 'failed';
+    img.hidden = true;
+    failed.hidden = false;
+  };
+  img.addEventListener('load', () => {
+    if (img.naturalWidth === 0) markFailed();
+    else img.dataset.state = 'loaded';
+  });
+  img.addEventListener('error', markFailed);
+  if (!url) markFailed();
   return createEl('figure', { class: 'q-figure' }, [
     img,
+    failed,
     createEl('figcaption', { class: 'q-figure__caption' }, [
       createRichEl('span', caption),
       ' ',
@@ -176,4 +189,52 @@ export function renderQuestionBody(question, options = {}) {
   if (!question.group) for (const node of exhibit) fragment.appendChild(node);
   if (statements.length) fragment.appendChild(renderStatements(statements));
   return fragment;
+}
+
+/** Side of the small canvas a figure is drawn into to check for blank images. */
+const BLANK_SAMPLE_SIZE = 48;
+/** Channel difference that still counts as the same color (anti-aliasing noise). */
+const BLANK_TOLERANCE = 8;
+
+/**
+ * True when a loaded image is one flat color, so the student sees nothing.
+ * Figures are same-origin, so reading their pixels is allowed.
+ * @param {HTMLImageElement} img
+ * @returns {boolean}
+ */
+function isBlankImage(img) {
+  const canvas = document.createElement('canvas');
+  canvas.width = BLANK_SAMPLE_SIZE;
+  canvas.height = BLANK_SAMPLE_SIZE;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) return false;
+  try {
+    context.drawImage(img, 0, 0, BLANK_SAMPLE_SIZE, BLANK_SAMPLE_SIZE);
+    const { data } = context.getImageData(0, 0, BLANK_SAMPLE_SIZE, BLANK_SAMPLE_SIZE);
+    for (let i = 4; i < data.length; i += 4) {
+      for (let c = 0; c < 4; c += 1) {
+        if (Math.abs(data[i + c] - data[c]) > BLANK_TOLERANCE) return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * How each question figure inside a node looks right now, in page order:
+ * loaded, blank (drawn but one flat color), failed or loading.
+ * @param {ParentNode} root
+ * @returns {('loaded' | 'blank' | 'failed' | 'loading')[]}
+ */
+export function figureStates(root) {
+  return [...root.querySelectorAll('img.q-figure__img')].map((node) => {
+    const img = /** @type {HTMLImageElement} */ (node);
+    const state = img.dataset.state;
+    if (state === 'failed') return 'failed';
+    if (!img.complete) return 'loading';
+    if (img.naturalWidth === 0) return 'failed';
+    return isBlankImage(img) ? 'blank' : 'loaded';
+  });
 }

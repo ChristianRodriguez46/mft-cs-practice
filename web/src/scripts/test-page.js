@@ -10,6 +10,7 @@ import { createAutosaver } from '../lib/autosave.js';
 import { byId, clearEl, createEl, isTypingTarget, renderInlineText } from '../lib/dom.js';
 import { describeDuration, formatDuration } from '../lib/format.js';
 import { renderQuestionBody } from '../lib/question-view.js';
+import { createReportButton } from '../lib/report.js';
 import {
   clearDemoState,
   clearExamFlag,
@@ -260,6 +261,8 @@ function renderQuestion() {
 
   renderItemTools();
   renderHint();
+  const reportButton = byId('q-tools').querySelector('.report-btn');
+  if (reportButton) reportButton.textContent = 'Report a problem';
   ui.prevBtn.disabled = state.currentIndex === 0;
   ui.nextBtn.disabled = state.currentIndex === total - 1;
   savePosition(state.attemptId, question.pos);
@@ -644,7 +647,7 @@ function handleKeydown(event) {
   if (!state.questions.length || ui.view.hidden || state.isSubmitting) return;
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (isTypingTarget(event.target)) return;
-  if (ui.navDialog.open || ui.submitDialog.open) return;
+  if (document.querySelector('dialog[open]')) return;
   const key = event.key;
   const upper = key.length === 1 ? key.toUpperCase() : key;
   const onRadio = event.target instanceof HTMLInputElement && event.target.type === 'radio';
@@ -674,6 +677,19 @@ function handleKeydown(event) {
   }
 }
 
+/** Owner mode only: demo visitors cannot write to the database. */
+function addReportButton() {
+  if (isDemo) return;
+  const button = createReportButton(() => ({
+    questionId: currentQuestion().id,
+    attemptId: state.attemptId || null,
+    page: 'test',
+    label: `Question ${state.currentIndex + 1}`,
+    root: ui.body,
+  }));
+  byId('q-tools').appendChild(button);
+}
+
 function bindEvents() {
   ui.retry.addEventListener('click', () => void load());
   ui.prevBtn.addEventListener('click', () => goTo(state.currentIndex - 1));
@@ -697,4 +713,5 @@ function bindEvents() {
 }
 
 bindEvents();
+addReportButton();
 void load();

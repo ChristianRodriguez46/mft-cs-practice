@@ -82,4 +82,8 @@ export const paths = {
   demoSubmit: '/demo/submit',
   history: '/history',
   stats: '/stats',
+  reports: '/reports',
+  allReports: '/reports?status=all',
+  /** @param {string} id */
+  reportFixed: (id) => `/reports/${encodeURIComponent(id)}/fixed`,
 };
