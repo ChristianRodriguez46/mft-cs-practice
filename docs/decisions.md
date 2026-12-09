@@ -43,7 +43,7 @@ Astro for the pages and Express for the backend, deployed as one Vercel project:
 
 - In development I run two processes: Astro's dev server (with `/api` proxied to Express) and Express. One `npm run dev` starts both.
 - Security headers are set twice: by Express for API responses, and in `vercel.json` for the CDN-served pages. A test checks they match.
-- Node 24.x, because `node:sqlite` is a release candidate from 24.15 and Vercel offers 24.x.
+- Node 26.x (Active LTS since October 2026, the Vercel default), moved up from 24.x on 2026-12-08. I first picked 24.x because `node:sqlite` is a release candidate from 24.15.
 - To check before building on it: Vercel serves a `public/` folder that's generated during the build. A first preview deploy in the scaffold step proves it.
 
 ### When I would revisit
