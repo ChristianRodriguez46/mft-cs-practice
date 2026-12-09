@@ -1,18 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEADLINE_GRACE_MS, PACE_MS_PER_QUESTION, TEST_DURATION_MS } from '../../server/contracts.js';
+import { DEADLINE_GRACE_MS, FULL_EXAM_SIZE, PACE_MS_PER_QUESTION, TEST_DURATION_MS } from '../../server/contracts.js';
 import {
-  clampItemTime, deadlineFor, formatClock, isLocked, paceStatus, remainingMs, warningsCrossed,
+  clampItemTime, deadlineFor, durationFor, formatClock, isLocked, paceStatus, remainingMs, warningsCrossed,
 } from '../../server/core/timer.js';
 
 const MIN = 60_000;
 
-test('deadline is two hours after start; remaining never goes negative', () => {
+test('a full exam gets two hours; remaining never goes negative', () => {
   const start = 1_700_000_000_000;
-  const deadline = deadlineFor(start);
+  const deadline = deadlineFor(start, FULL_EXAM_SIZE);
   assert.equal(deadline - start, TEST_DURATION_MS);
   assert.equal(remainingMs(deadline, start), TEST_DURATION_MS);
   assert.equal(remainingMs(deadline, deadline + 5_000), 0);
+});
+
+test('shorter tests get the real pace, rounded up to a whole minute', () => {
+  assert.equal(durationFor(1), 2 * MIN);
+  assert.equal(durationFor(5), 10 * MIN);
+  assert.equal(durationFor(10), 19 * MIN);
+  assert.equal(durationFor(20), 37 * MIN);
+  assert.equal(durationFor(FULL_EXAM_SIZE), TEST_DURATION_MS);
+  assert.equal(durationFor(500), TEST_DURATION_MS);
+  assert.equal(durationFor(0), TEST_DURATION_MS);
 });
 
 test('locked only after deadline plus grace', () => {

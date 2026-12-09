@@ -1,17 +1,32 @@
 /**
- * Timer math for a 2-hour attempt. Every function takes times as
+ * Timer math for an attempt. A test gets the real exam's pace for each of
+ * its questions, so a full 66-question exam gets 2 hours and shorter tests
+ * get less. Every function takes times as
  * millisecond numbers from the caller's clock. Safe to import in the browser.
  */
-import { DEADLINE_GRACE_MS, PACE_MS_PER_QUESTION, TEST_DURATION_MS, WARNING_MINUTES } from '../contracts.js';
+import { DEADLINE_GRACE_MS, FULL_EXAM_SIZE, PACE_MS_PER_QUESTION, TEST_DURATION_MS, WARNING_MINUTES } from '../contracts.js';
 
 const MS_PER_MINUTE = 60 * 1000;
 
 /**
+ * Time allowed for a test: the real pace times the number of questions,
+ * rounded up to a whole minute and never more than the full 2 hours.
+ * @param {number} questionCount
+ * @returns {number} duration in ms
+ */
+export function durationFor(questionCount) {
+  const count = Number.isInteger(questionCount) && questionCount > 0 ? questionCount : FULL_EXAM_SIZE;
+  const minutes = Math.ceil((count * PACE_MS_PER_QUESTION) / MS_PER_MINUTE);
+  return Math.min(minutes * MS_PER_MINUTE, TEST_DURATION_MS);
+}
+
+/**
  * @param {number} startMs
+ * @param {number} questionCount
  * @returns {number} deadline in ms
  */
-export function deadlineFor(startMs) {
-  return startMs + TEST_DURATION_MS;
+export function deadlineFor(startMs, questionCount) {
+  return startMs + durationFor(questionCount);
 }
 
 /**

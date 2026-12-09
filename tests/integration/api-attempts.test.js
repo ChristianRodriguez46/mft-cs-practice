@@ -99,7 +99,9 @@ test('AC2: one attempt at a time; saves accepted until deadline + grace, then lo
     assert.equal(start.status, 201);
     const view = start.json;
     assert.equal(view.startedAt, new Date(START_MS).toISOString());
-    assert.equal(view.deadlineAt, new Date(START_MS + TEST_DURATION_MS).toISOString());
+    // 5 questions at the real pace (about 1:49 each) round up to 10 minutes.
+    const durationMs = 10 * 60_000;
+    assert.equal(view.deadlineAt, new Date(START_MS + durationMs).toISOString());
     assert.equal(view.hintRound, 3);
 
     const second = await api.call('POST', '/api/v1/attempts', { body: { kind: 'full' }, cookie });
@@ -109,11 +111,11 @@ test('AC2: one attempt at a time; saves accepted until deadline + grace, then lo
     const save = (/** @type {number} */ pos) => api.call('PUT', ['/api/v1/attempts/', view.attemptId, '/items/', String(pos)].join(''), {
       body: { letter: 'A', flagged: false, guessed: false, timeMs: 1000 }, cookie,
     });
-    api.clock.ms = START_MS + TEST_DURATION_MS + DEADLINE_GRACE_MS - 1000;
+    api.clock.ms = START_MS + durationMs + DEADLINE_GRACE_MS - 1000;
     assert.equal((await save(0)).status, 204);
     assert.equal((await api.call('GET', '/api/v1/attempts/current', { cookie })).status, 200);
 
-    api.clock.ms = START_MS + TEST_DURATION_MS + DEADLINE_GRACE_MS + 1000;
+    api.clock.ms = START_MS + durationMs + DEADLINE_GRACE_MS + 1000;
     const late = await save(1);
     assert.equal(late.status, 409);
     assert.deepEqual(late.json, { error: 'locked' });
@@ -121,7 +123,7 @@ test('AC2: one attempt at a time; saves accepted until deadline + grace, then lo
     assert.equal((await api.call('GET', '/api/v1/attempts/current', { cookie })).status, 204);
     const review = await api.call('GET', ['/api/v1/attempts/', view.attemptId, '/review'].join(''), { cookie });
     assert.equal(review.status, 200);
-    assert.equal(review.json.score.timeUsedMs, TEST_DURATION_MS);
+    assert.equal(review.json.score.timeUsedMs, durationMs);
 
     // Submitting again returns the same stored score.
     const again = await api.call('POST', ['/api/v1/attempts/', view.attemptId, '/submit'].join(''), { cookie });

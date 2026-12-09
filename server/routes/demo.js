@@ -5,7 +5,7 @@
 import express from 'express';
 import { DEMO_SIZE, LETTER, TEST_DURATION_MS } from '../contracts.js';
 import { scoreAttempt } from '../core/score.js';
-import { clampItemTime, deadlineFor } from '../core/timer.js';
+import { clampItemTime, deadlineFor, durationFor } from '../core/timer.js';
 import { buildSelection, freshSeed, hintRoundFor } from './selection.js';
 import { sendInvalid } from './context.js';
 import { buildReviewItems, loadQuestions, safeGrade, toPublicQuestions } from './views.js';
@@ -48,7 +48,7 @@ export function startDemo(ctx, request, res) {
     kind: 'demo',
     hintRound,
     startedAt: new Date(nowMs).toISOString(),
-    deadlineAt: new Date(deadlineFor(nowMs)).toISOString(),
+    deadlineAt: new Date(deadlineFor(nowMs, selection.ids.length)).toISOString(),
     serverNow: new Date(nowMs).toISOString(),
     notes: selection.notes,
     questions: toPublicQuestions(selection.questions, selection.shown, byId),
@@ -188,7 +188,7 @@ export function createDemoRouter(ctx) {
       return;
     }
     const nowMs = ctx.now();
-    const elapsedCapMs = Math.min(Math.max(0, nowMs - payload.startedAt), TEST_DURATION_MS);
+    const elapsedCapMs = Math.min(Math.max(0, nowMs - payload.startedAt), durationFor(count));
     let budgetMs = elapsedCapMs;
     const answers = [...input.answers].sort((a, b) => a.pos - b.pos).map((answer) => {
       const timeMs = Math.min(clampItemTime(answer.timeMs), budgetMs);
@@ -204,7 +204,7 @@ export function createDemoRouter(ctx) {
         timeMs: answer.timeMs,
       };
     });
-    const score = scoreAttempt(scored, payload.startedAt, nowMs);
+    const score = scoreAttempt(scored, payload.startedAt, nowMs, durationFor(count));
     res.json({ score, items: buildReviewItems(questions, payload.shownOptions, byId, answers) });
   });
 

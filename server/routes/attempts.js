@@ -61,7 +61,7 @@ function attemptView(bank, attempt, items, nowMs) {
  */
 function storedScore(attempt, items) {
   const scored = items.map((item) => ({ content_area: item.contentArea, isCorrect: item.isCorrect === true, timeMs: item.timeMs }));
-  return scoreAttempt(scored, attempt.createdAt, attempt.submittedAt ?? attempt.createdAt);
+  return scoreAttempt(scored, attempt.createdAt, attempt.submittedAt ?? attempt.createdAt, attempt.deadlineAt - attempt.createdAt);
 }
 
 /**
@@ -160,7 +160,7 @@ export function createAttemptsRouter(ctx) {
       seed,
       notes: selection.notes,
       createdAt: nowMs,
-      deadlineAt: deadlineFor(nowMs),
+      deadlineAt: deadlineFor(nowMs, selection.questions.length),
       items: selection.questions.map((question, pos) => ({
         pos, questionId: question.id, contentArea: question.content_area, shownOptions: selection.shown[pos],
       })),

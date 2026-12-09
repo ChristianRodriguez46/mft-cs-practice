@@ -1,6 +1,6 @@
 # MFT CS Practice
 
-Randomized, timed practice tests for the ETS Major Field Test in Computer Science, which I can take on my phone or laptop. Each test draws multiple-choice questions at random, weighted like the real exam, under a 2-hour countdown. The server grades it, and the review shows the explanation, key idea and trap for every question. My history syncs across devices.
+Randomized, timed practice tests for the ETS Major Field Test in Computer Science, which I can take on my phone or laptop. Each test draws multiple-choice questions at random, weighted like the real exam, under a countdown at the real pace (2 hours for a full 66-question exam, less for shorter tests). The server grades it, and the review shows the explanation, key idea and trap for every question. My history syncs across devices.
 
 Built with Astro (pages) and Express (API), with the question bank in SQLite and history in Turso, deployed on Vercel.
 

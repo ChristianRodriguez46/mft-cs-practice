@@ -17,9 +17,10 @@ import { CONTENT_AREAS, INDICATORS, TEST_DURATION_MS } from '../contracts.js';
  * @param {readonly ScoredItem[]} items
  * @param {number} startedAtMs
  * @param {number} submittedAtMs
+ * @param {number} [maxMs]  the test's time limit; time used never exceeds it
  * @returns {ScoreSummary}
  */
-export function scoreAttempt(items, startedAtMs, submittedAtMs) {
+export function scoreAttempt(items, startedAtMs, submittedAtMs, maxMs = TEST_DURATION_MS) {
   /** @type {Map<ContentArea, { correct: number, total: number }>} */
   const byArea = new Map(CONTENT_AREAS.map((area) => [/** @type {ContentArea} */ (area), { correct: 0, total: 0 }]));
   let correct = 0;
@@ -37,7 +38,7 @@ export function scoreAttempt(items, startedAtMs, submittedAtMs) {
     correct,
     total,
     percent: total === 0 ? 0 : Math.round((correct / total) * 1000) / 10,
-    timeUsedMs: Math.min(Math.max(0, submittedAtMs - startedAtMs), TEST_DURATION_MS),
+    timeUsedMs: Math.min(Math.max(0, submittedAtMs - startedAtMs), maxMs),
     byArea: [...byArea].map(([area, tally]) => ({ area, ...tally })),
     byIndicator: Object.entries(INDICATORS).map(([indicator, areas]) => {
       let indicatorCorrect = 0;
