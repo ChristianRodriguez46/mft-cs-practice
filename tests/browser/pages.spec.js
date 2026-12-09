@@ -1,3 +1,4 @@
+/* global document, window */
 import { test, expect } from '@playwright/test';
 import { ATTEMPT_ID, PASSCODE, collectProblems, mockApi } from './support/mock-api.js';
 
@@ -160,6 +161,9 @@ test.describe('history page', () => {
     await expect(page.locator('#pace-body tr')).toHaveCount(7);
     await expect(page.locator('#pace-body tr').last()).toContainText('No data yet');
     await expect(page.locator('#missed-list li').first()).toContainText('0 of 4 correct');
+    // Wide tables scroll inside their own box; the page itself never scrolls sideways.
+    const widths = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, screen: window.innerWidth }));
+    expect(widths.page).toBeLessThanOrEqual(widths.screen);
   });
 
   test('empty history', async ({ page }) => {
